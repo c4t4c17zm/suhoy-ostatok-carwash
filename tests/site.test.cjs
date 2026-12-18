@@ -95,6 +95,28 @@ test("id услуг на сайте совпадают с каталогом б�
   await page.close();
 });
 
+test("bookingUrl: все кнопки записи ведут на заданную ссылку, а не в Telegram", async () => {
+  const url = "https://github.com/c4t4c17zm/suhoy-ostatok-carwash#бот-в-telegram";
+  const { page, logs } = await open({ config: { bookingUrl: url } });
+  const hrefs = await page.$$eval("[data-book]", (els) => els.map((a) => a.href));
+  assert.ok(hrefs.length >= 10);
+  for (const h of hrefs) assert.equal(decodeURI(h), url);
+  assert.equal(await page.textContent("[data-bot-text]"), "Скриншоты бота");
+  await page.evaluate(() => document.addEventListener("click", (e) => e.preventDefault()));
+  await page.click('[data-service="wax"]');
+  assert.ok(logs.some((l) => l.includes("booking_click") && l.includes("wax")));
+  await page.close();
+});
+
+test("в разметке и опубликованном конфиге нет ссылок на t.me/your_bot_username", () => {
+  const html = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+  assert.ok(!html.includes("t.me/your_bot_username"));
+  const cfg = fs.readFileSync(path.join(SITE, "config.js"), "utf8");
+  const m = /bookingUrl:\s*"([^"]*)"/.exec(cfg);
+  const bot = /botUsername:\s*"([^"]*)"/.exec(cfg)[1];
+  assert.ok((m && m[1]) || bot !== "your_bot_username", "нужен bookingUrl или настоящее имя бота");
+});
+
 test("телефон подставляется из конфига во все ссылки tel:", async () => {
   const { page } = await open();
   const tels = await page.$$eval("[data-call]", (els) => els.map((a) => a.getAttribute("href")));

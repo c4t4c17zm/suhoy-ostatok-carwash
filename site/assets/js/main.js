@@ -26,12 +26,14 @@
   /* ---------- Ссылки на бота и телефон ---------- */
 
   var bot = String(cfg.botUsername || "").replace(/^@/, "").trim();
-  if (!bot || bot === DEFAULTS.botUsername) {
+  var bookingUrl = String(cfg.bookingUrl || "").trim();
+  if (!bookingUrl && (!bot || bot === DEFAULTS.botUsername)) {
     console.warn("[config] botUsername не задан: укажите имя бота в config.js");
   }
 
   // Параметр start передаётся боту: svc_<id> сразу открывает выбор дня для услуги
   function botLink(service) {
+    if (bookingUrl) return bookingUrl;
     var url = "https://t.me/" + encodeURIComponent(bot);
     return service ? url + "?start=svc_" + encodeURIComponent(service) : url + "?start=site";
   }
@@ -40,7 +42,7 @@
     a.href = botLink(a.getAttribute("data-service"));
   });
   $$("[data-bot-text]").forEach(function (el) {
-    el.textContent = "@" + bot;
+    el.textContent = bookingUrl ? "Скриншоты бота" : "@" + bot;
   });
 
   var tel = "tel:" + String(cfg.phone).replace(/[^\d+]/g, "");
