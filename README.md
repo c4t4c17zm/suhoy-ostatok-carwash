@@ -18,6 +18,19 @@
   </tr>
 </table>
 
+### Бот в Telegram
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/bot-1-services.png" alt="Бот: выбор услуги"></td>
+    <td width="50%"><img src="docs/screenshots/bot-2-days.png" alt="Бот: выбор дня"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/bot-3-time.png" alt="Бот: свободное время"></td>
+    <td><img src="docs/screenshots/bot-4-confirm.png" alt="Бот: подтверждение записи"></td>
+  </tr>
+</table>
+
 ## Что умеет
 
 ### Сайт (`site/`)
