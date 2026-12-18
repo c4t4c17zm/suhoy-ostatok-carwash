@@ -2,19 +2,21 @@
 
 Портфолио-проект: сайт-визитка вымышленной ручной автомойки «Сухой остаток» из вымышленного города Заречинска и Telegram-бот для записи. Компания, адрес, телефон, цены и отзывы придуманы.
 
-Демо: https://c4t4c17zm.github.io/suhoy-ostatok-carwash/ (после включения GitHub Pages, см. ниже)
+**Демо:** https://c4t4c17zm.github.io/suhoy-ostatok-carwash/
 
 - **Сайт** — чистый HTML, CSS и JavaScript без фреймворков и сборки. Публикуется на GitHub Pages.
 - **Бот** — Node.js и [grammY]: запись на услугу и время, уведомление администратору, напоминание клиенту.
 - **Деплой** — конфиги nginx, systemd и pm2 и пошаговая инструкция для VPS.
 - **Аналитика** — Яндекс Метрика: номер счётчика задаётся в конфиге, цели срабатывают на кнопках записи и звонка.
 
-<p>
-  <img src="docs/screenshots/site-desktop.png" alt="Первый экран сайта на компьютере" width="68%">
-  <img src="docs/screenshots/site-mobile.png" alt="Первый экран сайта на телефоне" width="28%">
-</p>
+![Первый экран сайта на компьютере](docs/screenshots/site-desktop.png)
 
-<img src="docs/screenshots/site-prices.png" alt="Услуги и цены" width="68%">
+<table>
+  <tr>
+    <td width="30%"><img src="docs/screenshots/site-mobile.png" alt="Первый экран на телефоне"></td>
+    <td width="70%"><img src="docs/screenshots/site-prices.png" alt="Услуги и цены"></td>
+  </tr>
+</table>
 
 ## Что умеет
 
