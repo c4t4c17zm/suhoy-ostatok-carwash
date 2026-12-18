@@ -67,10 +67,25 @@ if (config.webhookUrl) {
   });
 } else {
   await bot.api.deleteWebhook();
-  bot.start({
-    allowed_updates: ["message", "callback_query"],
-    onStart: (me) => console.log(`@${me.username}: запущен (long polling)`),
-  });
+  // 409 Conflict: с этим токеном ещё опрашивает другой процесс (часто — старый экземпляр
+  // при перезапуске, его запрос живёт до 30 с). Ждём и пробуем снова, а не падаем.
+  const startPolling = async (attempt = 1) => {
+    try {
+      await bot.start({
+        allowed_updates: ["message", "callback_query"],
+        onStart: (me) => console.log(`@${me.username}: запущен (long polling)`),
+      });
+    } catch (e) {
+      if (e?.error_code === 409 && attempt <= 10) {
+        console.warn(`409 Conflict: работает другой экземпляр бота с этим токеном. Повтор через 10 с (${attempt}/10)`);
+        await new Promise((r) => setTimeout(r, 10_000));
+        return startPolling(attempt + 1);
+      }
+      console.error("Не удалось запустить бота:", e?.description || e);
+      process.exit(1);
+    }
+  };
+  startPolling();
 }
 
 async function shutdown(signal) {
