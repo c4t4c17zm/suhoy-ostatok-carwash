@@ -31,6 +31,16 @@
   </tr>
 </table>
 
+Администратор получает заявку с кнопками, клиент — ответ:
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/screenshots/bot-5-admin-new.png" alt="Бот: уведомление администратору о новой записи"></td>
+    <td width="33%"><img src="docs/screenshots/bot-6-admin-confirmed.png" alt="Бот: администратор подтвердил запись"></td>
+    <td width="34%"><img src="docs/screenshots/bot-7-client-confirmed.png" alt="Бот: клиент получил подтверждение"></td>
+  </tr>
+</table>
+
 ## Что умеет
 
 ### Сайт (`site/`)
