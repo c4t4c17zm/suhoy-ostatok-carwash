@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Сухой остаток — ручная автомойка в Заречинске, запись в Telegram</title>
+  <meta name="description" content="Вымышленная автомойка «Сухой остаток»: ручная мойка, химчистка и полировка. Свободное время и запись — в Telegram-боте. Демо-проект для портфолио.">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta property="og:title" content="Сухой остаток — ручная автомойка">
+  <meta property="og:description" content="Запись на мойку в Telegram за минуту. Демо-проект для портфолио.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/onest-cyrillic-gnmkw3f-szuj7xmb.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="config.js"></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <!-- Иконки: lucide (ISC), один набор, один штрих -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">К содержимому</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-row">
+      <a class="logo" href="#top" aria-label="Сухой остаток — на главную">
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 3.9 6 7.3 6 10.6a6 6 0 0 1-12 0C6 10.3 9 6.9 12 3z"/></svg>
+        <span>Сухой остаток</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Разделы" data-nav>
+        <a href="#services">Услуги и цены</a>
+        <a href="#why">Почему мы</a>
+        <a href="#works">Работы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+        <a class="nav-phone" href="tel:+79000000000" data-call data-place="menu" data-phone-text>+7 900 000-00-00</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79000000000" data-call data-place="header" data-phone-text>+7 900 000-00-00</a>
+        <a class="btn btn-primary btn-sm" href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-place="header">Записаться</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          <span class="visually-hidden">Меню</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Первый экран -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Ручная мойка в&nbsp;Заречинске. Запись в&nbsp;Telegram за&nbsp;минуту</h1>
+          <p class="lead">Выберите услугу и&nbsp;свободное время в&nbsp;боте. Администратор подтвердит запись, а&nbsp;за&nbsp;два часа до&nbsp;визита придёт напоминание.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-place="hero">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+              Записаться
+            </a>
+            <a class="btn btn-secondary" href="tel:+79000000000" data-call data-place="hero">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+              Позвонить
+            </a>
+          </div>
+        </div>
+
+        <!-- Превью диалога с ботом: то, что обещает оффер -->
+        <figure class="chat" aria-label="Пример записи через Telegram-бота">
+          <div class="chat-head">
+            <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 3.9 6 7.3 6 10.6a6 6 0 0 1-12 0C6 10.3 9 6.9 12 3z"/></svg></span>
+            <span class="chat-title">Сухой остаток<small>бот записи</small></span>
+          </div>
+          <div class="chat-body">
+            <div class="msg msg-bot chat-step-service">
+              <p>Какая услуга нужна?</p>
+              <div class="kb kb-2">
+                <span>Экспресс · 700&nbsp;₽</span>
+                <span class="is-picked">Комплекс · 1&nbsp;600&nbsp;₽</span>
+                <span>Химчистка</span>
+                <span>Полировка</span>
+              </div>
+            </div>
+            <div class="msg msg-me">Комплекс</div>
+            <div class="msg msg-bot">
+              <p>Пятница, 25&nbsp;декабря. Свободное время:</p>
+              <div class="kb kb-slots">
+                <span class="slot">10:00</span>
+                <span class="slot">10:30</span>
+                <span class="slot is-busy" aria-label="11:00 занято">11:00</span>
+                <span class="slot is-picked">11:30</span>
+                <span class="slot">12:00</span>
+                <span class="slot">13:30</span>
+              </div>
+            </div>
+            <div class="msg msg-bot msg-done">
+              <p class="done-title">Записали</p>
+              <p><span class="slot slot-inline">11:30</span> пт, 25&nbsp;декабря · Комплекс · ≈&nbsp;60&nbsp;мин</p>
+              <p class="done-note"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-bell"/></svg>Напомним за&nbsp;2&nbsp;часа</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Услуги и цены -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="services-title">Услуги и цены</h2>
+          <p class="section-note">Цены для легковых. Кроссоверы и&nbsp;минивэны — плюс 20%. Время — сколько машина проведёт в&nbsp;боксе</p>
+        </div>
+
+        <ul class="price-list">
+          <li class="price-row">
+            <div class="price-main">
+              <h3>Экспресс снаружи</h3>
+              <p>Бесконтактная пена, ручная мойка кузова, сушка микрофиброй</p>
+            </div>
+            <span class="price-time"><span class="slot">≈ 30 мин</span></span>
+            <span class="price-value">700&nbsp;₽</span>
+            <a class="price-link" href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-service="express" data-place="price">Записаться<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="price-row">
+            <div class="price-main">
+              <h3>Комплекс</h3>
+              <p>Кузов, пылесос салона, стёкла изнутри, пластик и&nbsp;коврики</p>
+            </div>
+            <span class="price-time"><span class="slot">≈ 60 мин</span></span>
+            <span class="price-value">1&nbsp;600&nbsp;₽</span>
+            <a class="price-link" href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-service="complex" data-place="price">Записаться<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="price-row">
+            <div class="price-main">
+              <h3>Мойка двигателя</h3>
+              <p>Защита электрики, мягкий состав, сушка и&nbsp;консервант</p>
+            </div>
+            <span class="price-time"><span class="slot">≈ 45 мин</span></span>
+            <span class="price-value">1&nbsp;200&nbsp;₽</span>
+            <a class="price-link" href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-service="engine" data-place="price">Записаться<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="price-row">
+            <div class="price-main">
+              <h3>Защитный воск</h3>
+              <p>Добавляется к&nbsp;любой мойке. Вода скатывается каплями пару недель</p>
+            </div>
+            <span class="price-time"><span class="slot">≈ 30 мин</span></span>
+            <span class="price-value">900&nbsp;₽</span>
+            <a class="price-link" href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-service="wax" data-place="price">Записаться<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="price-row">
+            <div class="price-main">
+              <h3>Полировка кузова</h3>
+              <p>Абразивная полировка в&nbsp;два этапа, убирает мелкие царапины и&nbsp;матовость</p>
+            </div>
+            <span class="price-time"><span class="slot">≈ 3 ч</span></span>
+            <span class="price-value"><small>от</small> 6&nbsp;500&nbsp;₽</span>
+            <a class="price-link" href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-service="polish" data-place="price">Записаться<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="price-row">
+            <div class="price-main">
+              <h3>Химчистка салона</h3>
+              <p>Сиденья, потолок, ковролин и&nbsp;багажник. Сушим до&nbsp;конца, запах не&nbsp;остаётся</p>
+            </div>
+            <span class="price-time"><span class="slot">≈ 4 ч</span></span>
+            <span class="price-value"><small>от</small> 7&nbsp;900&nbsp;₽</span>
+            <a class="price-link" href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-service="interior" data-place="price">Записаться<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="section section-tint" id="why" aria-labelledby="why-title">
+      <div class="container why-grid">
+        <div class="why-intro">
+          <h2 id="why-title">Приезжаете к&nbsp;своему времени, а&nbsp;не&nbsp;в&nbsp;очередь</h2>
+          <p>Мы&nbsp;принимаем по&nbsp;записи и&nbsp;оставляем запас между машинами, поэтому мойщики не&nbsp;торопятся. Пока ждёте — кофе и&nbsp;Wi‑Fi в&nbsp;комнате с&nbsp;окном на&nbsp;бокс.</p>
+        </div>
+        <ul class="why-list">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+            <div>
+              <h3>Запись без звонков</h3>
+              <p>Свободные окна видны в&nbsp;боте сразу. Перенести или отменить запись можно там&nbsp;же</p>
+            </div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>
+            <div>
+              <h3>Два бокса</h3>
+              <p>Пока моют одну машину, вторую уже готовят. Комплекс занимает около часа, а&nbsp;не&nbsp;полдня</p>
+            </div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-droplets"/></svg>
+            <div>
+              <h3>Мягкая химия</h3>
+              <p>pH-нейтральная пена не&nbsp;сушит резиновые уплотнители и&nbsp;не&nbsp;оставляет разводов на&nbsp;пластике</p>
+            </div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <div>
+              <h3>Переделаем бесплатно</h3>
+              <p>Заметили пропущенное место в&nbsp;течение суток — приезжайте, домоем без доплаты</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="section" id="works" aria-labelledby="works-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="works-title">Работы</h2>
+          <p class="section-note">Здесь будут фото из&nbsp;боксов. Пока — иллюстрации-заглушки</p>
+        </div>
+        <div class="gallery" data-gallery>
+          <figure class="g-item g-wide">
+            <button type="button" class="g-open" data-full="assets/img/gallery-1.svg" aria-label="Открыть: кузов после комплекса">
+              <img src="assets/img/gallery-1.svg" alt="Седан после комплексной мойки, капли на кузове" width="1200" height="800" loading="lazy">
+            </button>
+            <figcaption>Кузов после комплекса</figcaption>
+          </figure>
+          <figure class="g-item g-tall">
+            <button type="button" class="g-open" data-full="assets/img/gallery-2.svg" aria-label="Открыть: диски">
+              <img src="assets/img/gallery-2.svg" alt="Колёсный диск крупным планом после мойки" width="800" height="1000" loading="lazy">
+            </button>
+            <figcaption>Диски без налёта тормозной пыли</figcaption>
+          </figure>
+          <figure class="g-item">
+            <button type="button" class="g-open" data-full="assets/img/gallery-3.svg" aria-label="Открыть: бесконтактная пена">
+              <img src="assets/img/gallery-3.svg" alt="Бесконтактная пена на кузове" width="800" height="1000" loading="lazy">
+            </button>
+            <figcaption>Бесконтактная пена</figcaption>
+          </figure>
+          <figure class="g-item">
+            <button type="button" class="g-open" data-full="assets/img/gallery-4.svg" aria-label="Открыть: сиденье после химчистки">
+              <img src="assets/img/gallery-4.svg" alt="Сиденье после химчистки салона" width="1200" height="800" loading="lazy">
+            </button>
+            <figcaption>Сиденье после химчистки</figcaption>
+          </figure>
+          <figure class="g-item">
+            <button type="button" class="g-open" data-full="assets/img/gallery-5.svg" aria-label="Открыть: фара после полировки">
+              <img src="assets/img/gallery-5.svg" alt="Фара после полировки" width="1200" height="800" loading="lazy">
+            </button>
+            <figcaption>Фара после полировки</figcaption>
+          </figure>
+          <figure class="g-item">
+            <button type="button" class="g-open" data-full="assets/img/gallery-6.svg" aria-label="Открыть: воск на капоте">
+              <img src="assets/img/gallery-6.svg" alt="Капли воды на капоте после нанесения воска" width="1200" height="800" loading="lazy">
+            </button>
+            <figcaption>Воск: вода собирается в&nbsp;капли</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <dialog class="lightbox" data-lightbox aria-label="Просмотр фото">
+        <button type="button" class="lightbox-close" data-lightbox-close>
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+          <span class="visually-hidden">Закрыть</span>
+        </button>
+        <img src="" alt="" data-lightbox-img>
+        <p class="lightbox-caption" data-lightbox-caption></p>
+      </dialog>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="section section-tint" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="reviews-title">Отзывы</h2>
+          <p class="section-note">Отзывы и&nbsp;имена вымышлены: это демо-проект</p>
+        </div>
+        <div class="reviews">
+          <figure class="review review-lead">
+            <blockquote>
+              <p>Записалась в&nbsp;боте вечером на&nbsp;восемь утра, утром пришло напоминание. Приехала — бокс свободен, через час забрала машину. Впервые не&nbsp;стояла в&nbsp;очереди на&nbsp;мойку перед работой.</p>
+            </blockquote>
+            <figcaption><span class="review-name">Ирина</span><span class="review-meta">Комплекс · Kia Rio</span></figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>
+              <p>Химчистка после собаки. Запах ушёл полностью, сиденья сухие, хотя забирал в&nbsp;тот же день.</p>
+            </blockquote>
+            <figcaption><span class="review-name">Пётр</span><span class="review-meta">Химчистка салона</span></figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>
+              <p>Нашёл разводы на&nbsp;заднем стекле, написал в&nbsp;бот — на&nbsp;следующий день перемыли без вопросов.</p>
+            </blockquote>
+            <figcaption><span class="review-name">Аслан</span><span class="review-meta">Экспресс · Toyota Camry</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section" id="contacts" aria-labelledby="contacts-title">
+      <div class="container contacts-grid">
+        <div class="contacts-info">
+          <h2 id="contacts-title">Контакты</h2>
+          <dl class="contacts-list">
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Адрес</dt>
+              <dd>Заречинск, Проточная улица, 12<br><span class="muted">Город и&nbsp;адрес вымышлены</span></dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Часы работы</dt>
+              <dd>Ежедневно <span class="slot" data-hours>08:00–22:00</span><br><span class="open-status" data-open-status hidden></span></dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Телефон</dt>
+              <dd><a href="tel:+79000000000" data-call data-place="contacts" data-phone-text>+7 900 000-00-00</a></dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Telegram</dt>
+              <dd><a href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-place="contacts-link" data-bot-text>@your_bot_username</a></dd>
+            </div>
+          </dl>
+          <a class="btn btn-primary" href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-place="contacts">
+            <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+            Записаться
+          </a>
+        </div>
+
+        <!--
+          Карта-заглушка. Чтобы поставить настоящую Яндекс Карту, замените <figure class="map">
+          на iframe из конструктора карт (инструкция в README, раздел «Карта»).
+        -->
+        <figure class="map" aria-label="Схема проезда (условная)">
+          <svg viewBox="0 0 800 600" role="img" aria-labelledby="map-title">
+            <title id="map-title">Условная схема: мойка на Проточной улице, у моста через реку</title>
+            <rect width="800" height="600" fill="#e7ebf1"/>
+            <g fill="#f5f7fa">
+              <rect x="24" y="24" width="210" height="150" rx="8"/><rect x="266" y="24" width="250" height="150" rx="8"/><rect x="548" y="24" width="228" height="150" rx="8"/>
+              <rect x="24" y="206" width="210" height="130" rx="8"/><rect x="266" y="206" width="250" height="130" rx="8"/><rect x="548" y="206" width="228" height="130" rx="8"/>
+              <rect x="24" y="488" width="350" height="88" rx="8"/><rect x="406" y="488" width="370" height="88" rx="8"/>
+            </g>
+            <path d="M-20 420 C150 380 260 450 420 418 C560 390 660 440 820 400 L820 462 C660 500 560 452 420 480 C260 512 150 442 -20 482 Z" fill="#c9d6e6"/>
+            <g stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round">
+              <path d="M0 190 H800"/><path d="M250 0 V360"/><path d="M532 0 V600"/>
+            </g>
+            <path d="M532 360 V530" stroke="#d3dae4" stroke-width="22"/>
+            <path d="M532 360 V530" stroke="#ffffff" stroke-width="14"/>
+            <g font-family="Onest, system-ui, sans-serif" font-size="15" fill="#6b7487">
+              <text x="40" y="184">Проточная улица</text>
+              <text x="544" y="590" transform="rotate(-90 544 590)" dy="-2">Мостовая улица</text>
+              <text x="110" y="458" fill="#4b6584">р. Проточная</text>
+            </g>
+            <g transform="translate(410 190)">
+              <circle r="30" fill="#1d4ed8" fill-opacity=".14"/>
+              <path d="M0 -6 C0 -6 -18 -26 -18 -40 A18 18 0 0 1 18 -40 C18 -26 0 -6 0 -6 Z" fill="#1d4ed8"/>
+              <circle cy="-40" r="6.5" fill="#fff"/>
+            </g>
+            <g font-family="Onest, system-ui, sans-serif">
+              <rect x="436" y="128" width="176" height="36" rx="8" fill="#fff"/>
+              <text x="450" y="151" font-size="15" fill="#111827">Сухой остаток</text>
+            </g>
+          </svg>
+          <figcaption>Схема условная. Въезд со&nbsp;стороны Проточной улицы</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p><strong>Сухой остаток</strong> — вымышленная автомойка. Демо-проект для портфолио: компания, адрес, телефон, цены и&nbsp;отзывы не&nbsp;настоящие</p>
+      <p class="muted">© <span data-year>2026</span></p>
+    </div>
+  </footer>
+
+  <!-- Нижняя панель действий на телефоне -->
+  <div class="mobile-cta" data-mobile-cta aria-hidden="true">
+    <a class="btn btn-primary" href="https://t.me/your_bot_username" target="_blank" rel="noopener" data-book data-place="mobile-bar" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+      Записаться
+    </a>
+    <a class="btn btn-secondary btn-icon" href="tel:+79000000000" data-call data-place="mobile-bar" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+      <span class="visually-hidden">Позвонить</span>
+    </a>
+  </div>
+</body>
+</html>

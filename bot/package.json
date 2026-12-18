@@ -1,0 +1,20 @@
+{
+  "name": "suhoy-ostatok-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram-бот записи на автомойку (демо-проект, grammY)",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test",
+    "check": "node src/index.js --check"
+  },
+  "dependencies": {
+    "grammy": "^1.48.0"
+  }
+}

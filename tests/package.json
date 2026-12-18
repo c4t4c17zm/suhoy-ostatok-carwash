@@ -1,0 +1,11 @@
+{
+  "name": "suhoy-ostatok-site-tests",
+  "private": true,
+  "description": "Браузерные тесты сайта (Playwright + node:test)",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
