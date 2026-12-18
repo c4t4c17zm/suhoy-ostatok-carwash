@@ -4,7 +4,7 @@
  */
 window.SITE_CONFIG = {
   // Имя Telegram-бота без @ — то, что идёт после t.me/
-  botUsername: "your_bot_username",
+  botUsername: "vartax_bot",
 
   // Телефон для ссылки tel: (только цифры и +) и как он показывается на странице
   phone: "+79000000000",
