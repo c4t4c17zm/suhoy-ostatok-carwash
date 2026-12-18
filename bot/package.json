@@ -16,5 +16,6 @@
   },
   "dependencies": {
     "grammy": "^1.48.0"
-  }
+  },
+  "license": "MIT"
 }
